@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CreatorCRM</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo-icon">⚡</span>
+        <h1>CreatorCRM</h1>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-button" title="Toggle Theme">🌓</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="app-tabs">
+      <button id="tab-active" class="tab-button active">Active Profile</button>
+      <button id="tab-network" class="tab-button">My Network</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Section 1: Active Profile Context View -->
+      <section id="section-active" class="tab-section active">
+        <!-- Empty State -->
+        <div id="active-empty-state" class="empty-state">
+          <div class="empty-icon">👤</div>
+          <h3>No Profile Detected</h3>
+          <p>Navigate to a profile on LinkedIn (e.g. linkedin.com/in/username) or X (e.g. x.com/username) to start tracking.</p>
+        </div>
+
+        <!-- Active Profile Card -->
+        <div id="active-profile-card" class="profile-card hidden">
+          <!-- Profile Header Detail -->
+          <div class="profile-header-card">
+            <div class="avatar-container">
+              <img id="profile-avatar" class="profile-avatar" src="" alt="Profile picture">
+              <span id="profile-platform-badge" class="platform-badge">in</span>
+            </div>
+            <div class="profile-meta">
+              <h2 id="profile-name">John Doe</h2>
+              <span id="profile-handle" class="profile-handle">@johndoe</span>
+              <a id="profile-link" class="profile-link-btn" href="#" target="_blank">View Profile ↗</a>
+            </div>
+          </div>
+
+          <p id="profile-bio" class="profile-bio">Product Builder, Indie Hacker, Building in Public.</p>
+
+          <!-- CRM Controls -->
+          <div class="crm-controls">
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="contact-category">Category</label>
+                <select id="contact-category">
+                  <option value="Other">Other</option>
+                  <option value="Founder">Founder</option>
+                  <option value="Investor">Investor</option>
+                  <option value="Creator">Creator</option>
+                  <option value="Colleague">Colleague</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-status">Status</label>
+                <select id="contact-status">
+                  <option value="Cold">Cold</option>
+                  <option value="Warm">Warm</option>
+                  <option value="Connected">Connected</option>
+                  <option value="Follow-up Scheduled">Follow-up</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group">
+              <div class="label-row">
+                <label for="contact-notes">Relationship Notes</label>
+                <span id="save-status" class="save-status">Saved</span>
+              </div>
+              <textarea id="contact-notes" placeholder="Write who they are, what you discussed, or future collaboration ideas..."></textarea>
+            </div>
+
+            <!-- Follow-up Scheduler -->
+            <div class="form-group reminder-box">
+              <label for="contact-reminder">Set Follow-up Reminder</label>
+              <div class="reminder-input-row">
+                <input type="datetime-local" id="contact-reminder">
+                <button id="set-reminder-btn" class="btn primary-btn">Set</button>
+              </div>
+              <div id="active-reminder-badge" class="reminder-badge hidden">
+                <span>🔔 Reminder set for <span id="reminder-time-display">June 15, 10:00 AM</span></span>
+                <button id="clear-reminder-btn" class="clear-btn" title="Cancel reminder">×</button>
+              </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+              <div class="interaction-history">
+                <span class="interaction-label">Last interacted:</span>
+                <span id="last-interaction-display" class="interaction-value">Never</span>
+              </div>
+              <button id="mark-interacted-btn" class="btn secondary-btn small-btn">Mark Interacted Now</button>
+            </div>
+            
+            <div class="danger-zone">
+              <button id="delete-contact-btn" class="btn danger-btn small-btn hidden">Delete Contact from CRM</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Full Network Manager -->
+      <section id="section-network" class="tab-section">
+        <!-- Search and Filters -->
+        <div class="search-filter-container">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="network-search" placeholder="Search by name, handle, or notes...">
+          </div>
+          
+          <!-- Category Filter Chips -->
+          <div class="filter-group">
+            <span class="filter-label">Filter:</span>
+            <div id="category-chips" class="chip-container">
+              <button class="chip active" data-category="all">All</button>
+              <button class="chip" data-category="Founder">Founder</button>
+              <button class="chip" data-category="Investor">Investor</button>
+              <button class="chip" data-category="Creator">Creator</button>
+              <button class="chip" data-category="Colleague">Colleague</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact List -->
+        <div class="network-contacts-container">
+          <div id="network-empty-state" class="empty-state">
+            <div class="empty-icon">📁</div>
+            <h3>Your CRM is Empty</h3>
+            <p>Go to LinkedIn or X and add profiles to start building your relationship list.</p>
+          </div>
+          
+          <ul id="contacts-list" class="contacts-list">
+            <!-- Dynamic contact cards inject here -->
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
